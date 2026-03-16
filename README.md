@@ -3,8 +3,8 @@
 <div align="center">
   <h1 align="center">vision-toolbelt</h1>
   <p align="center">
-    Toolbox de Computer Vision com PyTorch + Lightning, focado em arquitetura modular
-    (backbones/heads/models) e experimentos reprodutíveis.
+    Computer Vision toolbox with PyTorch + Lightning, focused on modular architecture
+    (backbones/heads/models) and reproducible experiments.
     <br />
     <br />
     <img src="https://img.shields.io/badge/Python-3.12-blue?style=for-the-badge&logo=python&logoColor=white" alt="Python">
@@ -12,17 +12,24 @@
   </p>
 </div>
 
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+## ✍️ Author
+
+- **Rodrigo Watanabe Pisaia**
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 <details>
-  <summary>📝 Tabela de Conteúdos</summary>
+  <summary>Table of Contents</summary>
   <ol>
-    <li><a href="#sobre">Sobre</a></li>
-    <li><a href="#instalacao">Instalação</a></li>
+    <li><a href="#sobre">About</a></li>
+    <li><a href="#instalacao">Installation</a></li>
     <li><a href="#quickstart">Quickstart</a></li>
-    <li><a href="#api">API (biblioteca)</a></li>
-    <li><a href="#examples">Examples (sem dataset)</a></li>
-    <li><a href="#estrutura">Estrutura do pacote</a></li>
-    <li><a href="#autor">Autor</a></li>
+    <li><a href="#api">API (library)</a></li>
+    <li><a href="#examples">Examples (no dataset)</a></li>
+    <li><a href="#estrutura">Package structure</a></li>
+    <li><a href="#autor">Author</a></li>
   </ol>
 </details>
 
@@ -30,21 +37,21 @@
 
 
 
-## 🧐 Sobre
+## About
 
-- **Objetivo**: acelerar pesquisa e prototipagem em visão computacional com componentes reutilizáveis.
+- **Goal**: accelerate research and prototyping in computer vision with reusable components.
 - **Stack**: `torch`, `lightning`, Hydra/OmegaConf (config-driven), `timm`/`torchvision` (model zoo).
-- **Padrão central**: *Registry pattern* para instanciar backbones/heads/models por chave de string.
-- **Tracking**: MLflow (experimentos/artefatos).
+- **Core pattern**: *Registry pattern* to instantiate backbones/heads/models by string key.
+- **Tracking**: MLflow (experiments/artifacts).
 
-<p align="right">(<a href="#readme-top">voltar ao topo</a>)</p>
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
 
-## ⚙️ Instalação
+## ⚙️ Installation
 
-### Via Git (recomendado)
+### Via Git (recommended)
 
 ```bash
-uv add git+https://github.com/watasabi/vision-toolbelt
+uv add git+https://github.com/Liga-de-IA-PUCPR/vision-toolbelt-liga
 ```
 
 ### Dev (repo local)
@@ -53,7 +60,7 @@ uv add git+https://github.com/watasabi/vision-toolbelt
 uv sync
 ```
 
-<p align="right">(<a href="#readme-top">voltar ao topo</a>)</p>
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 ## 🚀 Quickstart
 
@@ -65,7 +72,7 @@ from vision_toolbelt.architectures.registry import BACKBONES
 backbone, num_features = BACKBONES.build("resnet18", pretrained=False)
 ```
 
-### 2) Backbone + head (classificação)
+### 2) Backbone + head (classification)
 
 ```python
 import torch
@@ -80,47 +87,47 @@ logits = head(backbone(x))
 print(logits.shape)  # (2, 10)
 ```
 
-<p align="right">(<a href="#readme-top">voltar ao topo</a>)</p>
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
 
-## 📚 API (biblioteca)
+## Library
 
 ### Registries
 
-- `vision_toolbelt.architectures.registry.BACKBONES`: factories que retornam `(backbone, num_features)`
-- `vision_toolbelt.architectures.registry.MODELS`: factories que retornam `nn.Module`
+- `vision_toolbelt.architectures.registry.BACKBONES`: factories returning `(backbone, num_features)`
+- `vision_toolbelt.architectures.registry.MODELS`: factories returning `nn.Module`
 
-### Losses e miners
+### Losses and miners
 
 - Loss registry: `vision_toolbelt.losses.registry.LOSSES`
 - Miners (metric learning): `vision_toolbelt.losses.metric_learning.MINERS`
 
-### Heads (principais)
+### Heads (main)
 
-- Classificação: `ClassificationHead`, `ClassificationHeadWithBN`, `MultiLabelHead`
+- Classification: `ClassificationHead`, `ClassificationHeadWithBN`, `MultiLabelHead`
 - Embeddings: `EmbeddingHead`, `EmbeddingHeadWithDropout`
 - Pooling/retrieval: `GeMHead`, `MACHead`, `SPoCHead`, `RMACHead`, `AttentionPoolingHead`
 
-<p align="right">(<a href="#readme-top">voltar ao topo</a>)</p>
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
 
-## 🧪 Examples (sem dataset)
+## 🧪 Examples
 
-Os exemplos usam **tensores aleatórios** (sem downloads).
+The examples use **random tensors** (no downloads).
 
-### Exemplos prontos para copiar
+### Ready-to-copy examples
 
-#### A) Classificação (backbone + head)
+#### A) Classification (backbone + head)
 
 ```bash
 uv run python examples/01_heads_classification.py
 ```
 
-#### B) Embeddings/retrieval (mesmo backbone, pooling diferente)
+#### B) Embeddings/retrieval (same backbone, different pooling)
 
 ```bash
 uv run python examples/02_heads_embedding.py
 ```
 
-#### C) Arquitetura custom + registry (`MODELS`)
+#### C) Custom architecture + registry (`MODELS`)
 
 ```bash
 uv run python examples/03_custom_architecture_registry.py
@@ -132,11 +139,11 @@ uv run python examples/02_heads_embedding.py
 uv run python examples/03_custom_architecture_registry.py
 ```
 
-<p align="right">(<a href="#readme-top">voltar ao topo</a>)</p>
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
 
-## 🔧 Customização (pesquisa)
+## 🔧 Customization (research)
 
-### 1) Trocar loss via registry
+### 1) Replace loss via registry
 
 ```python
 from vision_toolbelt.losses import LOSSES
@@ -144,7 +151,7 @@ from vision_toolbelt.losses import LOSSES
 loss_fn = LOSSES.build("focal_loss", alpha=1.0, gamma=2.0, reduction="mean")
 ```
 
-### 2) Registrar um loss custom
+### 2) Register a custom loss
 
 ```python
 import torch.nn as nn
@@ -152,11 +159,11 @@ from vision_toolbelt.losses import LOSSES
 
 @LOSSES.register("my_loss")
 class MyLoss(nn.Module):
-    def forward(self, logits, targets):  # tipagem completa no seu código
+    def forward(self, logits, targets):  # full typing in your code
         return (logits - targets).abs().mean()
 ```
 
-### 3) Metric learning: usar miner
+### 3) Metric learning: use miner
 
 ```python
 from vision_toolbelt.losses.metric_learning import MINERS
@@ -190,7 +197,7 @@ optimizer = create_optimizer(model.parameters(), opt_cfg)
 scheduler = create_scheduler(optimizer, sch_cfg)
 ```
 
-### 6) Criar uma layer/head customizável e usar na arquitetura
+### 6) Create a custom layer/head and use in architecture
 
 ```python
 import torch
@@ -205,11 +212,11 @@ class MyProjection(nn.Module):
         return self.proj(x)
 ```
 
-<p align="right">(<a href="#readme-top">voltar ao topo</a>)</p>
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
 
-## 📂 Estrutura do pacote
+## 📂 Package structure
 
-O pacote principal fica em `src/vision_toolbelt/`.
+The main package is in `src/vision_toolbelt/`.
 
 ```text
 src/vision_toolbelt/
@@ -222,11 +229,3 @@ src/vision_toolbelt/
 ├── postprocessors/
 └── preprocessors/
 ```
-
-<p align="right">(<a href="#readme-top">voltar ao topo</a>)</p>
-
-## ✍️ Autor
-
-- **Rodrigo Watanabe Pisaia**
-
-<p align="right">(<a href="#readme-top">voltar ao topo</a>)</p>
