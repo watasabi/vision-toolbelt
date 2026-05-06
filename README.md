@@ -46,7 +46,7 @@
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
-## ⚙️ Installation
+## Installation
 
 ### Via Git (recommended)
 
@@ -62,7 +62,7 @@ uv sync
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
-## 🚀 Quickstart
+## Quickstart
 
 ### 1) Backbone via registry
 
@@ -141,7 +141,7 @@ uv run python examples/03_custom_architecture_registry.py
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
-## 🔧 Customization (research)
+## Customization (research)
 
 ### 1) Replace loss via registry
 
