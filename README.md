@@ -14,7 +14,7 @@
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
-## ✍️ Author
+## Author
 
 - **Rodrigo Watanabe Pisaia**
 
